@@ -1,0 +1,4 @@
+{
+  "finding": "In 1,907 rows, 89 combinations recur. Keeping only one row per combination would remove 209 entries and lower the signed sum by $70,907.07.",
+  "limit": "The source gives each row an ID but supplies no bank reference. Identical amounts and vendor details can reflect separate purchases. Preserve all rows unless other records resolve them."
+}

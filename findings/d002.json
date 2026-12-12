@@ -1,0 +1,4 @@
+{
+  "finding": "Two bank groups move below $3,000 when equal signed amounts on the same line key are counted once. One changes from $5,586 to $2,793.",
+  "limit": "The $3,000 cutoff is a test of how a filter behaves. No spending rule or settlement amount is inferred."
+}

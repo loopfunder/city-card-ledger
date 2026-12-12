@@ -1,0 +1,4 @@
+{
+  "finding": "Of 2,389 bank groups, 210 contain multiple rows. No line key repeats, so both methods return $1,457,989.96.",
+  "limit": "Multiple lines can allocate one transaction across different accounts. This test checks one type of repetition."
+}

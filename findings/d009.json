@@ -1,0 +1,4 @@
+{
+  "finding": "Counting 14,310 rows instead of 12,979 references raises the sum by 917,425.83 in published units. Of 727 repeated references, 705 have more than one item description.",
+  "limit": "The export has no currency field. A merchant state does not establish currency. Only settlement records or a field definition can establish the amount paid."
+}

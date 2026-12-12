@@ -1,0 +1,25 @@
+{
+  "item_id": "d015",
+  "title": "DC · May 2025 · What would merging matches remove?",
+  "brief": "For DC purchase cards in May 2025, compare all rows with one amount per distinct combination of six published fields. Count rows, repeated combinations and rows that would disappear. Report the original sum, the hypothetical sum and the reduction in integer cents.\n\nMatch agency, transaction date, signed amount, vendor, vendor state and merchant category exactly. Add rows, groups, all_cents and once_cents across bands. Repeated combinations are groups in bands 2 and 3+. Subtract groups from rows and once from all. Keep credits.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/tasks/d015.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/evidence/dc-d015.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d015/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d015\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are difference_cents, excess_rows, once_cents, raw_cents, repeated, rows. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d015/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. These totals depend on how published rows are grouped. They cannot establish a duplicate charge or a loss.",
+  "slot_path": "data/d015/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "For DC purchase cards in May 2025, compare all rows with one amount per distinct combination of six published fields. Count rows, repeated combinations and rows that would disappear. Report the original sum, the hypothetical sum and the reduction in integer cents.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

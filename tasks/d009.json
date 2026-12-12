@@ -1,0 +1,57 @@
+{
+  "id": "d009",
+  "evidence": "evidence/denver-d009.csv",
+  "title": "Denver · Mar–Apr 2025 · Do rows and references add up alike?",
+  "question": "Compare all Denver PCard rows with one amount per reference for March and April 2025. Count the rows, references, repeated references and references with multiple descriptions. Report the two totals and their difference in integer hundredths of the published unit.",
+  "method": "Use transaction dates and merchants coded to a US state or DC. Keep credits. For each reference, verify its amount is constant. Add rows, groups, multiple_descriptions, all_hundredths and once_hundredths across the CSV. Count groups in bands 2 and 3+ as repeated. Subtract once from all.",
+  "sources": [
+    {
+      "label": "Colorado · Denver procurement transactions",
+      "url": "https://data.colorado.gov/d/66zf-qjdd",
+      "locator": "2025-03-01 through 2025-04-30. Use purchase_type, merchant_state, transaction_date, reference_number, item_description and transaction_amount. Hash covers filtered rows in objectid order.",
+      "sha256": "367272947645b79672e2700e54aa15b8f3b2a6ed0af7043710041d26460bc2df"
+    },
+    {
+      "label": "Denver · 2025 card fields and query",
+      "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/ArcGIS/rest/services/ODC_ProcurementCard_2025/FeatureServer/68",
+      "locator": "Check the source field types. Purchase_Amount is category text in this export. Use Transaction_Amount for arithmetic."
+    }
+  ],
+  "fields": [
+    {
+      "key": "rows",
+      "label": "Published rows",
+      "unit": "count"
+    },
+    {
+      "key": "references",
+      "label": "Distinct references",
+      "unit": "count"
+    },
+    {
+      "key": "repeated",
+      "label": "References with two or more rows",
+      "unit": "count"
+    },
+    {
+      "key": "multi_description",
+      "label": "References with multiple descriptions",
+      "unit": "count"
+    },
+    {
+      "key": "raw_hundredths",
+      "label": "Total across all rows",
+      "unit": "hundredths"
+    },
+    {
+      "key": "once_hundredths",
+      "label": "Total once per reference",
+      "unit": "hundredths"
+    },
+    {
+      "key": "difference_hundredths",
+      "label": "All rows less once per reference",
+      "unit": "hundredths"
+    }
+  ]
+}

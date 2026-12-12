@@ -1,0 +1,25 @@
+{
+  "item_id": "d002",
+  "title": "Oct 1–7 · Which totals cross $3,000?",
+  "brief": "For Austin purchases dated Oct 1–7, 2026, count data rows, distinct bank groups and repeated line keys. Calculate the original and scenario nets in signed USD cents. Count bank groups whose original net is at least 300000 cents and whose scenario net is below 300000 cents.\n\nA line key is the pair (bank_group, line_group). Count each key with two or more rows once as repeated. Sum every amount_cents for the original. For the scenario, keep each distinct signed amount once within each key, including both signs when present. Sum the resulting lines by bank_group and across the file.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/tasks/d002.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/evidence/austin-d002.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d002/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d002\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are bank_groups, crossings, paired_keys, raw_cents, rows, scenario_cents. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d002/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. These totals depend on how published rows are grouped. They cannot establish a duplicate charge or a loss.",
+  "slot_path": "data/d002/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "For Austin purchases dated Oct 1–7, 2026, count data rows, distinct bank groups and repeated line keys. Calculate the original and scenario nets in signed USD cents. Count bank groups whose original net is at least 300000 cents and whose scenario net is below 300000 cents.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

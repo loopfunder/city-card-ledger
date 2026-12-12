@@ -1,0 +1,52 @@
+{
+  "id": "d002",
+  "title": "Oct 1–7 · Which totals cross $3,000?",
+  "question": "For Austin purchases dated Oct 1–7, 2026, count data rows, distinct bank groups and repeated line keys. Calculate the original and scenario nets in signed USD cents. Count bank groups whose original net is at least 300000 cents and whose scenario net is below 300000 cents.",
+  "method": "A line key is the pair (bank_group, line_group). Count each key with two or more rows once as repeated. Sum every amount_cents for the original. For the scenario, keep each distinct signed amount once within each key, including both signs when present. Sum the resulting lines by bank_group and across the file.",
+  "sources": [
+    {
+      "label": "City of Austin · Austin Financial Services Department",
+      "url": "https://data.austintexas.gov/d/qtgj-aaqy",
+      "locator": "City Purchasing Card Transactions, purchase dates Oct 1–7, 2026 inclusive. Bank transaction number groups rows. City type, document ID and detail line number identify a line within a group."
+    },
+    {
+      "label": "Austin · six-column source CSV",
+      "url": "https://data.austintexas.gov/resource/qtgj-aaqy.csv?$select=txn_number,doc_cd,doc_id,doc_actg_ln_no,purchase_date,item_total&$where=purchase_date%20%3E%3D%20%222026-08-13T00:00:00.000%22%20and%20purchase_date%20%3C%20%222026-11-11T00:00:00.000%22&$order=purchase_date,txn_number,doc_cd,doc_id,doc_actg_ln_no,item_total&$limit=50000",
+      "locator": "Full snapshot retrieved December 11, 2026. Filter purchase_date to Oct 1–7, 2026 inclusive. Convert item_total from dollars to signed cents.",
+      "sha256": "e922e3182badf1b2b64febf4fab6ab68613aeef1fd2e68a4c096384e44d957f7"
+    }
+  ],
+  "fields": [
+    {
+      "key": "rows",
+      "label": "Published detail rows",
+      "unit": "count"
+    },
+    {
+      "key": "bank_groups",
+      "label": "Distinct bank groups",
+      "unit": "count"
+    },
+    {
+      "key": "raw_cents",
+      "label": "Net across all rows",
+      "unit": "cents"
+    },
+    {
+      "key": "paired_keys",
+      "label": "Line keys with multiple rows",
+      "unit": "count"
+    },
+    {
+      "key": "scenario_cents",
+      "label": "Net counting each signed amount once per key",
+      "unit": "cents"
+    },
+    {
+      "key": "crossings",
+      "label": "Groups crossing below $3,000",
+      "unit": "count"
+    }
+  ],
+  "evidence": "evidence/austin-d002.csv"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "d014",
+  "evidence": "evidence/dc-d014.csv",
+  "title": "DC · April 2025 · What would merging matches remove?",
+  "question": "For DC purchase cards in April 2025, compare all rows with one amount per distinct combination of six published fields. Count rows, repeated combinations and rows that would disappear. Report the original sum, the hypothetical sum and the reduction in integer cents.",
+  "method": "Match agency, transaction date, signed amount, vendor, vendor state and merchant category exactly. Add rows, groups, all_cents and once_cents across bands. Repeated combinations are groups in bands 2 and 3+. Subtract groups from rows and once from all. Keep credits.",
+  "sources": [
+    {
+      "label": "DC · Purchase card transactions",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Service_WebMercator/MapServer/50",
+      "locator": "Filter TRANSACTION_DATE to April 2025. Page by OBJECTID in batches of 1,000. Hash covers filtered rows in OBJECTID order with the six comparison fields.",
+      "sha256": "7a71e3d58d67529d00d67c24472ff3942ce26056b7d08c913d61986ed4ed7e04"
+    },
+    {
+      "label": "DC · Purchase card program",
+      "url": "https://ocp.dc.gov/page/purchase-card-program",
+      "locator": "Scope and reporting frequency of the monthly public transaction data."
+    }
+  ],
+  "fields": [
+    {
+      "key": "rows",
+      "label": "Published rows",
+      "unit": "count"
+    },
+    {
+      "key": "repeated",
+      "label": "Combinations with two or more rows",
+      "unit": "count"
+    },
+    {
+      "key": "excess_rows",
+      "label": "Rows that would disappear",
+      "unit": "count"
+    },
+    {
+      "key": "raw_cents",
+      "label": "Total across all rows",
+      "unit": "cents"
+    },
+    {
+      "key": "once_cents",
+      "label": "Total once per combination",
+      "unit": "cents"
+    },
+    {
+      "key": "difference_cents",
+      "label": "All rows less once per combination",
+      "unit": "cents"
+    }
+  ]
+}

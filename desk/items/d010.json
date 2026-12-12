@@ -1,0 +1,25 @@
+{
+  "item_id": "d010",
+  "title": "Denver · May–Jun 2025 · Do rows and references add up alike?",
+  "brief": "Compare all Denver PCard rows with one amount per reference for May and June 2025. Count the rows, references, repeated references and references with multiple descriptions. Report the two totals and their difference in integer hundredths of the published unit.\n\nUse transaction dates and merchants coded to a US state or DC. Keep credits. For each reference, verify its amount is constant. Add rows, groups, multiple_descriptions, all_hundredths and once_hundredths across the CSV. Count groups in bands 2 and 3+ as repeated. Subtract once from all.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/tasks/d010.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/city-card-ledger/main/evidence/denver-d010.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d010/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d010\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are difference_hundredths, multi_description, once_hundredths, raw_hundredths, references, repeated, rows. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d010/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. These totals depend on how published rows are grouped. They cannot establish a duplicate charge or a loss.",
+  "slot_path": "data/d010/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Compare all Denver PCard rows with one amount per reference for May and June 2025. Count the rows, references, repeated references and references with multiple descriptions. Report the two totals and their difference in integer hundredths of the published unit.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

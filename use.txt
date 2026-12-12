@@ -1,0 +1,7 @@
+City Card Ledger
+What counts as one purchase? See how grouping repeated lines changes purchasing card totals in Austin, Denver and Washington, DC.
+
+Open https://loopfunder.github.io/city-card-ledger/ for the source links and methods.
+Download release/records.json for full comparisons, release/records.csv for values and catalog.json for file hashes. Find canonical submissions under data/dNNN/data.json.
+The original comparisons are CC0-1.0. Code is Apache-2.0. Consult each publisher for terms on underlying sources.
+These totals depend on how published rows are grouped. They cannot establish a duplicate charge or a loss.
